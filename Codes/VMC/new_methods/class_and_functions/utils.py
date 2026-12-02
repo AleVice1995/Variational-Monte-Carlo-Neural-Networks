@@ -127,63 +127,107 @@ def autocorrelation_length_old(local_energies, autocorr_terms=100):
     else:
         print("Number of autocorrelations terms less than MC samples")
         
-
-def print_values_on_log(problem_under_study, n_particles, dimension, starting_config, energy_info,
-                        layers, activations, epochs, samples, batch, sweep_per_save, diag_shift, reg_param, 
-                        exp_function, time_control, pbc_cond=False, density=None, Length_box=None, switch_power=1.0,
-                        file=None):
-    if Length_box is not None and isinstance(Length_box, torch.Tensor):
-        Length_box=Length_box.item()
-    text=textwrap.dedent(f"""\
-                         {problem_under_study}
-                         
-                         Parameter values of the run:
-                         Number of particles: {n_particles: d}
-                         Number of dimensions: {dimension: d}
-                         
-                         Total Epochs of training: {epochs: d}
-                         Monte Carlo samples: {samples: d}
-                         Batch utilized: {batch: d}
-                         Configurations swept per save: {sweep_per_save: d}
-                         
-                         MinSR diagonalization parameter: {diag_shift: .04e}
-                         Regularization parameter SGD: {reg_param: .04e}
-                         
-                         f_NN=log(Psi): {exp_function}
-                         Energy clipping controlled by epoch: {time_control}
-                         
-                         
-                         """)
-    if pbc_cond:
-       text+=textwrap.dedent(f"""\
-                             System studied under periodic boundary conditions: {pbc_cond}
-                             Density of system: {density: .04f} A^-3
-                             Length of periodic virtual box: {Length_box: .04f} A
-                             Power of switch function: {switch_power: d}
-                             
-                             
-                             """)
-    print(text)
+def print_values_on_log(log_data, file=None):
     
+    # log_data={k: np.array(v) if (isinstance(v, torch.Tensor) or (isinstance(v, list) and v[ else v for k, v in log_data.items()}
+    
+    for k,v in log_data.items():
+        if isinstance(v, torch.Tensor):
+            log_data[k]=float(v)
+        elif isinstance(v, list):
+            if isinstance(v[0], torch.Tensor):
+                log_data[k]=[float(v[0]), v[1]]
+            elif isinstance(v[1], torch.Tensor):
+                log_data[k]=[v[0], float(v[1])]
+        else:
+            log_data[k]=v
+                
+    text=""
+    last_value_bool=False
+    for k, v in log_data.items():
+        skip_row=False
+        if isinstance(v, list):
+            if last_value_bool:
+                last_value_bool=False
+                text+=textwrap.dedent(f"\n")
+            format_specifier='.04g'
+            text+=textwrap.dedent(f"{k}: {v[0]:{format_specifier}} {v[1]}\n")
+        else:
+            if isinstance(v, bool):
+                last_value_bool=True
+                if v:
+                    text+=textwrap.dedent(f"{k}\n")
+            else:
+                if last_value_bool:
+                    last_value_bool=False
+                    text+=textwrap.dedent(f"\n")
+                    
+                if isinstance(v, int):
+                    format_specifier='d'
+                elif isinstance(v, float):
+                    format_specifier='.04g'
+                else:
+                    format_specifier=''
+                    skip_row=True
+                    
+                if skip_row:
+                    text+=textwrap.dedent(f"{k}:\n{v:{format_specifier}}\n\n")
+                else:
+                    text+=textwrap.dedent(f"{k}: {v:{format_specifier}}\n")
+                        
+    text+=textwrap.dedent(f"\n")
+    
+    print(text)
     if file is not None:
         file.write(text)
-    
-    data= (n_particles, dimension, starting_config, energy_info,\
-           layers, activations, epochs, samples, batch, sweep_per_save,\
-        diag_shift, reg_param, exp_function, time_control)
-    if pbc_cond:
-        data=(*data, pbc_cond, density, Length_box, switch_power)
         
-    return data
+        
 
-def compute_der_for_plots(x, model, norm_const):
+# def print_values_on_log(problem_under_study, n_particles, dimension, starting_config, energy_info,
+#                         layers, activations, epochs, samples, batch, sweep_per_save, diag_shift, reg_param, 
+#                         exp_function, time_control, pbc_cond=False, density=None, Length_box=None, switch_power=1.0,
+#                         file=None):
+#     if Length_box is not None and isinstance(Length_box, torch.Tensor):
+#         Length_box=Length_box.item()
+#     text=textwrap.dedent(f"""\
+#                          {problem_under_study}
+                         
+#                          Parameter values of the run:
+#                          Number of particles: {n_particles: d}
+#                          Number of dimensions: {dimension: d}
+                         
+#                          Total Epochs of training: {epochs: d}
+#                          Monte Carlo samples: {samples: d}
+#                          Batch utilized: {batch: d}
+#                          Configurations swept per save: {sweep_per_save: d}
+                         
+#                          MinSR diagonalization parameter: {diag_shift: .04e}
+#                          Regularization parameter SGD: {reg_param: .04e}
+                         
+#                          f_NN=log(Psi): {exp_function}
+#                          Energy clipping controlled by epoch: {time_control}
+                         
+                         
+#                          """)
+#     if pbc_cond:
+#        text+=textwrap.dedent(f"""\
+#                              System studied under periodic boundary conditions: {pbc_cond}
+#                              Density of system: {density: .04f} A^-3
+#                              Length of periodic virtual box: {Length_box: .04f} A
+#                              Power of switch function: {switch_power: d}
+                             
+                             
+#                              """)
+#     print(text)
     
-    x=x.requires_grad_(True)
+#     if file is not None:
+#         file.write(text)
     
-    f=model(x)-model(norm_const)
-    f=torch.exp(f)
-    f_der=torch.autograd.grad(outputs=f.sum(), inputs=x, create_graph=True)[0]
-    f_sec_der=torch.autograd.grad(outputs=f_der.sum(), inputs=x, create_graph=False)[0]
-    x=x.requires_grad_(False)
-    return f.detach(), f_der.detach(), f_sec_der.detach()
-    
+#     data= (n_particles, dimension, starting_config, energy_info,\
+#            layers, activations, epochs, samples, batch, sweep_per_save,\
+#         diag_shift, reg_param, exp_function, time_control)
+#     if pbc_cond:
+#         data=(*data, pbc_cond, density, Length_box, switch_power)
+        
+#     return data
+

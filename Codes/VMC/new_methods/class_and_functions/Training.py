@@ -62,7 +62,7 @@ def training_NN_VMC(model, sampler, epochs,
             file.write(f"Learning rate: {current_lr:.04e}\n\n")
         condition_delta_finder=(start_delta_finder is not None) and (epoch>=start_delta_finder)
         if (condition_delta_finder and (acceptance_ratio<min_acc_ratio or acceptance_ratio>max_acc_ratio)):
-            delta=sampler.delta_finder(model, starting_config, delta, file)
+            delta=sampler.delta_finder(model, starting_config, delta, file=file, burned_sweep=0)
         delta_list.append(delta)
         print("Sampling:")
         if file is not None:
@@ -122,9 +122,9 @@ def training_NN_VMC(model, sampler, epochs,
         V_mean_list.append(data[4])
         T_mean_list.append(data[5])
         T_mean_grad_list.append(data[6])
-        energy_mean_grad_list.append([data[7]])
+        energy_mean_grad_list.append(data[7])
         T_mean_JF_list.append(data[8])
-        energy_mean_JF_list.append([data[9]])
+        energy_mean_JF_list.append(data[9])
         
         
         grad_list.append(grad_norm)

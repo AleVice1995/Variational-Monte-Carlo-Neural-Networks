@@ -1,0 +1,369 @@
+rs: 0.01
+Length box: 0.03885129937885508
+A parameter: 0.0005773502691896258
+
+Finding new best delta parameter...
+Search complete
+delta: 0.0389
+Acceptance ratio: 0.4068
+System of  14 particles
+
+Total Energy of system:
+T_mean:  156927.8015
+V_mean:  0.0000
+E mean:  156927.8015
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  172988.4977
+E mean grad:  172988.4977
+E std_dev grad:  586338.8888
+E stoch_err grad:  18541.6637
+T_mean_JF:  164958.1496
+E mean JF:  164958.1496
+E std_dev JF:  293169.4444
+E stoch_err JF:  9270.8318
+
+Energy per particle:
+T_mean:  11209.1287
+V_mean:  0.0000
+E mean:  11209.1287
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  12356.3213
+E mean grad:  12356.3213
+E std_dev grad:  41881.3492
+E stoch_err grad:  1324.4045
+T_mean_JF:  11782.7250
+E mean JF:  11782.7250
+E std_dev JF:  20940.6746
+E stoch_err JF:  662.2023
+
+rs: 0.1
+Length box: 0.38851299378855075
+A parameter: 0.01825741858350554
+
+Finding new best delta parameter...
+Testing Delta: 0.0936...
+Acceptance ratio:  0.7577
+Testing Delta: 0.1298...
+Acceptance ratio:  0.6835
+Testing Delta: 0.1655...
+Acceptance ratio:  0.6035
+Testing Delta: 0.1912...
+Acceptance ratio:  0.5623
+Search complete
+delta: 0.1912
+Acceptance ratio: 0.5595
+System of  14 particles
+
+Total Energy of system:
+T_mean:  1569.2780
+V_mean:  0.0000
+E mean:  1569.2780
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  1432.9635
+E mean grad:  1432.9635
+E std_dev grad:  2460.5008
+E stoch_err grad:  77.8079
+T_mean_JF:  1501.1208
+E mean JF:  1501.1208
+E std_dev JF:  1230.2504
+E stoch_err JF:  38.9039
+
+Energy per particle:
+T_mean:  112.0913
+V_mean:  0.0000
+E mean:  112.0913
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  102.3545
+E mean grad:  102.3545
+E std_dev grad:  175.7501
+E stoch_err grad:  5.5577
+T_mean_JF:  107.2229
+E mean JF:  107.2229
+E std_dev JF:  87.8750
+E stoch_err JF:  2.7789
+
+rs: 0.5
+Length box: 1.9425649689427535
+A parameter: 0.20412414523193148
+
+Finding new best delta parameter...
+Testing Delta: 0.4602...
+Acceptance ratio:  0.7654
+Testing Delta: 0.6434...
+Acceptance ratio:  0.6799
+Testing Delta: 0.8169...
+Acceptance ratio:  0.6099
+Testing Delta: 0.9516...
+Acceptance ratio:  0.5634
+Search complete
+delta: 0.9516
+Acceptance ratio: 0.5668
+System of  14 particles
+
+Total Energy of system:
+T_mean:  62.7711
+V_mean:  0.0000
+E mean:  62.7711
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  58.3583
+E mean grad:  58.3583
+E std_dev grad:  99.5211
+E stoch_err grad:  3.1471
+T_mean_JF:  60.5647
+E mean JF:  60.5647
+E std_dev JF:  49.7606
+E stoch_err JF:  1.5736
+
+Energy per particle:
+T_mean:  4.4837
+V_mean:  0.0000
+E mean:  4.4837
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  4.1684
+E mean grad:  4.1684
+E std_dev grad:  7.1087
+E stoch_err grad:  0.2248
+T_mean_JF:  4.3261
+E mean JF:  4.3261
+E std_dev JF:  3.5543
+E stoch_err JF:  0.1124
+
+rs: 1.0
+Length box: 3.885129937885507
+A parameter: 0.5773502691896257
+
+Finding new best delta parameter...
+Testing Delta: 1.6648...
+Acceptance ratio:  0.6083
+Testing Delta: 1.9353...
+Acceptance ratio:  0.5588
+Search complete
+delta: 1.9353
+Acceptance ratio: 0.5587
+System of  14 particles
+
+Total Energy of system:
+T_mean:  15.6928
+V_mean:  0.0000
+E mean:  15.6928
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  17.2871
+E mean grad:  17.2871
+E std_dev grad:  51.7162
+E stoch_err grad:  1.6354
+T_mean_JF:  16.4899
+E mean JF:  16.4899
+E std_dev JF:  25.8581
+E stoch_err JF:  0.8177
+
+Energy per particle:
+T_mean:  1.1209
+V_mean:  0.0000
+E mean:  1.1209
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  1.2348
+E mean grad:  1.2348
+E std_dev grad:  3.6940
+E stoch_err grad:  0.1168
+T_mean_JF:  1.1779
+E mean JF:  1.1779
+E std_dev JF:  1.8470
+E stoch_err JF:  0.0584
+
+rs: 3.0
+Length box: 11.655389813656521
+A parameter: 2.9999999999999996
+
+Finding new best delta parameter...
+Testing Delta: 3.9766...
+Acceptance ratio:  0.6721
+Testing Delta: 5.0032...
+Acceptance ratio:  0.6029
+Testing Delta: 5.7751...
+Acceptance ratio:  0.5621
+Search complete
+delta: 5.7751
+Acceptance ratio: 0.5596
+System of  14 particles
+
+Total Energy of system:
+T_mean:  1.7436
+V_mean:  0.0000
+E mean:  1.7436
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  1.7708
+E mean grad:  1.7708
+E std_dev grad:  7.1817
+E stoch_err grad:  0.2271
+T_mean_JF:  1.7572
+E mean JF:  1.7572
+E std_dev JF:  3.5909
+E stoch_err JF:  0.1136
+
+Energy per particle:
+T_mean:  0.1245
+V_mean:  0.0000
+E mean:  0.1245
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.1265
+E mean grad:  0.1265
+E std_dev grad:  0.5130
+E stoch_err grad:  0.0162
+T_mean_JF:  0.1255
+E mean JF:  0.1255
+E std_dev JF:  0.2565
+E stoch_err JF:  0.0081
+
+rs: 10.0
+Length box: 38.851299378855074
+A parameter: 18.257418583505537
+
+Finding new best delta parameter...
+Testing Delta: 12.4085...
+Acceptance ratio:  0.6886
+Testing Delta: 15.9184...
+Acceptance ratio:  0.6201
+Testing Delta: 18.7862...
+Acceptance ratio:  0.5604
+Search complete
+delta: 18.7862
+Acceptance ratio: 0.5648
+System of  14 particles
+
+Total Energy of system:
+T_mean:  0.1569
+V_mean:  0.0000
+E mean:  0.1569
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.1628
+E mean grad:  0.1628
+E std_dev grad:  0.3356
+E stoch_err grad:  0.0106
+T_mean_JF:  0.1599
+E mean JF:  0.1599
+E std_dev JF:  0.1678
+E stoch_err JF:  0.0053
+
+Energy per particle:
+T_mean:  0.0112
+V_mean:  0.0000
+E mean:  0.0112
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.0116
+E mean grad:  0.0116
+E std_dev grad:  0.0240
+E stoch_err grad:  0.0008
+T_mean_JF:  0.0114
+E mean JF:  0.0114
+E std_dev JF:  0.0120
+E stoch_err JF:  0.0004
+
+rs: 20.0
+Length box: 77.70259875771015
+A parameter: 51.63977794943222
+
+Finding new best delta parameter...
+Testing Delta: 33.0783...
+Acceptance ratio:  0.6086
+Testing Delta: 38.4653...
+Acceptance ratio:  0.5577
+Search complete
+delta: 38.4653
+Acceptance ratio: 0.5593
+System of  14 particles
+
+Total Energy of system:
+T_mean:  0.0392
+V_mean:  0.0000
+E mean:  0.0392
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.0408
+E mean grad:  0.0408
+E std_dev grad:  0.1304
+E stoch_err grad:  0.0041
+T_mean_JF:  0.0400
+E mean JF:  0.0400
+E std_dev JF:  0.0652
+E stoch_err JF:  0.0021
+
+Energy per particle:
+T_mean:  0.0028
+V_mean:  0.0000
+E mean:  0.0028
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.0029
+E mean grad:  0.0029
+E std_dev grad:  0.0093
+E stoch_err grad:  0.0003
+T_mean_JF:  0.0029
+E mean JF:  0.0029
+E std_dev JF:  0.0047
+E stoch_err JF:  0.0001
+
+rs: 100.0
+Length box: 388.5129937885507
+A parameter: 577.3502691896257
+
+Finding new best delta parameter...
+Testing Delta: 92.2601...
+Acceptance ratio:  0.7671
+Testing Delta: 129.2202...
+Acceptance ratio:  0.6813
+Testing Delta: 164.3657...
+Acceptance ratio:  0.6075
+Testing Delta: 190.8609...
+Acceptance ratio:  0.5641
+Search complete
+delta: 190.8609
+Acceptance ratio: 0.5629
+System of  14 particles
+
+Total Energy of system:
+T_mean:  0.0016
+V_mean:  0.0000
+E mean:  0.0016
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.0016
+E mean grad:  0.0016
+E std_dev grad:  0.0076
+E stoch_err grad:  0.0002
+T_mean_JF:  0.0016
+E mean JF:  0.0016
+E std_dev JF:  0.0038
+E stoch_err JF:  0.0001
+
+Energy per particle:
+T_mean:  0.0001
+V_mean:  0.0000
+E mean:  0.0001
+E std_dev:  0.0000
+E stoch_err:  0.0000
+T_mean_grad:  0.0001
+E mean grad:  0.0001
+E std_dev grad:  0.0005
+E stoch_err grad:  0.0000
+T_mean_JF:  0.0001
+E mean JF:  0.0001
+E std_dev JF:  0.0003
+E stoch_err JF:  0.0000
+
+
+Run started at: 25/11/2026 11:59:45
+Run finished at: 25/11/2026 13:35:39
+
+Elapsed time: 1 hh 35 mm 54.48 ss

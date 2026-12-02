@@ -21,8 +21,11 @@ from VMC.new_methods.class_and_functions.Energy import compute_energy_local
 
 
 torch.set_default_dtype(torch.float64)
+file_changer=""
+file_name="VMC/new_methods/helium4_harmonic_trapped_LJ/GS_En_est_NN_VMC_He_Ho_trap_LJ_log_file" +file_changer + ".txt"
+checkpoint_name="VMC/new_methods/helium4_harmonic_trapped_LJ/checkpoint_HeHe" + file_changer + ".pth"
 
-file=open("VMC/new_methods/helium4_harmonic_trapped_LJ/GS_En_est_NN_VMC_He_Ho_trap_LJ_log_file.txt", "w")
+file=open(file_name, "w")
 problem_under_study="VMC neural network estimation of the ground state energy of helium-4 atoms in harmonic trap with LJ interactions"
 
 # device = torch.device("cuda")
@@ -88,11 +91,21 @@ activations_pos=(nn.Softplus(), nn.Softplus(), nn.Identity())
 layers_dist=([1, 32, 32, 1])
 activations_dist=(nn.Softplus(), nn.Softplus(), nn.Identity())
 
-input_data=print_values_on_log(problem_under_study,n_particles, dimension, starting_config, energy_info,\
-                               [layers_pos, layers_dist], [activations_pos, activations_dist], epochs, MC_samples, batch, sweep_per_save,\
-                                   diag_shift, reg_param, exp_function, time_control=time_control, file=file)
+log_data={
+    "Problem under study": problem_under_study,
+    "Exponential function learning: f_NN=log(Psi)": exp_function,
+    "Energy clipping controlled by epoch": time_control,
+    "Number of particles": n_particles,
+    "Number of dimensions": dimension,
+    "Total epochs of training": epochs,
+    "Monte Carlo samples": MC_samples,
+    "Batch used": batch,
+    "Configurations swept per save": sweep_per_save,
+    "MinSR diagonalization parameter": diag_shift,
+    "Regularization parameter SGD": reg_param
+    }
 
-
+print_values_on_log(log_data, file=file)
 
 
 
@@ -114,7 +127,7 @@ scheduler = torch.optim.lr_scheduler.StepLR(
 # model_HeHe.load_state_dict(checkpoint["model_state_dict"])
 
 
-output_data=training_NN_VMC(model_HeHe, sampler, epochs, 
+output_values=training_NN_VMC(model_HeHe, sampler, epochs, 
                     starting_config, delta, energy_info,
                     MC_samples, batch,sweep_per_save,
                     start_delta_finder, time_control, 
@@ -138,6 +151,24 @@ if file is not None:
     file.write(f"\nElapsed time: {hours:.0f} hh {minutes:.0f} mm {seconds:.2f} ss\n")
     file.close()
 #%%
+input_keys=["problem_under_study", "n_particles", "dimension", "starting_config", "energy_info",
+            "layers", "activations", "epochs", "MC_samples", "batch", "sweep_per_save",
+            "diag_shift", "reg_param", "exp_function", "time_control"]
+
+                                   
+input_values=(problem_under_study, n_particles, dimension, starting_config, energy_info,
+              [layers_pos, layers_dist], [activations_pos, activations_dist], epochs, MC_samples, batch, sweep_per_save,
+              diag_shift, reg_param, exp_function, time_control)
+input_data=dict(zip(input_keys, input_values))
+
+output_keys=["local_energies", "energy_mean_list", "energy_std_dev_list", "energy_stoch_err_list",
+             "T_mean_list", "V_mean_list", "delta_list", "acceptance_ratio_list",
+             "current_config", "grad_list", "lr_list", "fraction_nonfinite_values_list",
+             "fraction_clipped_values_list", "control_list",
+             "T_mean_grad_list", "energy_mean_grad_list",
+             "T_mean_JF_list", "energy_mean_JF_list"]
+output_data=dict(zip(output_keys, output_values))
+
 torch.save({
     "model_state_dict": model_HeHe.state_dict(),
     "optimizer_state_dict": optimizer.state_dict(),
@@ -146,7 +177,11 @@ torch.save({
     "learning_rate": learning_rate,
     "input_data": input_data,
     "output_data": output_data,
-}, "VMC/new_methods/helium4_harmonic_trapped_LJ/checkpoint_HeHe.pth")
+}, checkpoint_name)
+
+
+print(f"file name:\n{file_name}\n")
+print(f"checkpoint name:\n{checkpoint_name}\n")
 
 
 

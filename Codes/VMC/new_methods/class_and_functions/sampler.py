@@ -8,8 +8,7 @@ Created on Mon Oct 26 09:58:32 2026
 import torch
 import torch.nn as nn
 import numpy as np
-from torch.func import vmap, jacrev, functional_call, hessian
-from torch.func import jvp
+from torch.func import vmap, jacrev, functional_call, hessian, jvp
 # from torch.utils.data import DataLoader
 # from torch.utils.data import TensorDataset
 
@@ -185,7 +184,7 @@ class Sampler():
             return acceptance_ratio    
         
         
-    def delta_finder(self, model, current_config, delta, file=None):
+    def delta_finder(self, model, current_config, delta, burned_sweep, file=None):
         print("Finding new best delta parameter...")
         if file is not None:
             file.write("Finding new best delta parameter...\n")
@@ -203,7 +202,7 @@ class Sampler():
             delta=self.modify_delta(delta, func_temp)
             
             acceptance_ratio=self.metropolis_sampling_parallel_walkers_batch(model, current_config, delta, 
-                                    samples, batch, sweep_per_save, burned_sweep=0, save_data=False, file=file)
+                                    samples, batch, sweep_per_save, burned_sweep=burned_sweep, save_data=False, file=file)
             
             if acceptance_ratio>min_acc_ratio and acceptance_ratio<max_acc_ratio:
                 break
@@ -221,7 +220,7 @@ class Sampler():
                 if file is not None:
                     file.write(f"Testing delta: {delta:.04f}...\n")
                 acceptance_ratio=self.metropolis_sampling_parallel_walkers_batch(model, current_config, delta, 
-                                        samples, batch, sweep_per_save, burned_sweep=0, save_data=False, file=file)
+                                        samples, batch, sweep_per_save, burned_sweep=burned_sweep, save_data=False, file=file)
                 print(f"Acceptance ratio: {acceptance_ratio: .04f}")
                 if file is not None:
                     file.write(f"Acceptance ratio: {acceptance_ratio: .04f}\n")
@@ -236,11 +235,13 @@ class Sampler():
                 # m=(delta_value_list[1]-delta_value_list[0])/(f_temp_list[1]-f_temp_list[0])
                 # Delta=delta_value_list[1]-m*f_temp_list[1]
                 delta=self.modify_delta(delta_list[-1], func_temp)
+                if delta==self.length_box_pbc:
+                    break
                 print(f"Testing Delta: {delta:.04f}...")
                 if file is not None:
                     file.write(f"Testing Delta: {delta:.04f}...\n")
                 acceptance_ratio=self.metropolis_sampling_parallel_walkers_batch(model, current_config, delta, 
-                                        samples, batch, sweep_per_save, burned_sweep=0, save_data=False, file=file)
+                                        samples, batch, sweep_per_save, burned_sweep=burned_sweep, save_data=False, file=file)
                 print(f"Acceptance ratio: {acceptance_ratio: .04f}")
                 if file is not None:
                     file.write(f"Acceptance ratio: {acceptance_ratio: .04f}\n")

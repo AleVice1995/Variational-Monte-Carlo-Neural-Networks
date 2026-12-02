@@ -25,12 +25,13 @@ import gc
 
 torch.set_default_dtype(torch.float64)
 # file=None
-switch_power="3"
-file_changer="_run3_switch_power_"+switch_power
+switch_power="1"
+# file_changer="_run3_switch_power_"+switch_power
+file_changer=""
 file_name="VMC/new_methods/helium4_LJ_pbc/GS_En_est_NN_VMC_Homog_He_LJ_PBC_log_file" +file_changer + ".txt"
 checkpoint_name="VMC/new_methods/helium4_LJ_pbc/checkpoint_He_pbc" + file_changer + ".pth"
 
-file=open("VMC/new_methods/helium4_LJ_pbc/GS_En_est_NN_VMC_Homog_He_LJ_PBC_log_file" +file_changer + ".txt", "w")
+file=open(file_name, "w")
 problem_under_study="VMC Neural Network Estimation of the Ground State Energy of Liquid Helium-4"
 # device = torch.device("cuda")
 device=torch.device("cpu")
@@ -69,9 +70,9 @@ coordinates=dimension*n_particles
 diag_shift=1e-2
 start_delta_finder=20
 MC_samples=600
-batch=500
+batch=200
 sweep_per_save=4
-epochs=60
+epochs=400
 delta=1.0
 learning_rate=2e-3
 reg_param=0.0
@@ -118,13 +119,26 @@ v_tail_contr=V_tail(n_particles, density, Length_box, 2.556, 10.4)
 layers=([1,16, 16,  1])
 activations=(nn.Softplus(), nn.Softplus(),  nn.Identity()) 
 
+log_data={
+    "Problem under study": problem_under_study,
+    "System studied under periodic boundary conditions": pbc_cond,
+    "Exponential function learning: f_NN=log(Psi)": exp_function,
+    "Energy clipping controlled by epoch": time_control,
+    "Density of system": [density, "A^-3"],
+    "Number of particles": n_particles,
+    "Number of dimensions": dimension,
+    "Length of periodic virtual box": [Length_box, "A"],
+    "Total epochs of training": epochs,
+    "Monte Carlo samples": MC_samples,
+    "Batch used": batch,
+    "Configurations swept per save": sweep_per_save,
+    "MinSR diagonalization parameter": diag_shift,
+    "Regularization parameter SGD": reg_param,
+    "Power of switch function": switch_power
+    
+    }
 
-input_data=print_values_on_log(problem_under_study,n_particles, dimension, conf_part, energy_info,\
-                               layers, activations, epochs, MC_samples, batch, sweep_per_save,\
-                                   diag_shift, reg_param, exp_function, time_control=time_control, pbc_cond=pbc_cond,
-                    density=density, Length_box=Length_box, switch_power=switch_power, file=file)
-
-
+print_values_on_log(log_data, file=file)
 
 
 
@@ -149,7 +163,7 @@ scheduler = torch.optim.lr_scheduler.StepLR(
 # checkpoint = torch.load("VMC/new_methods/checkpoint_He_pbc.pth", map_location=device, weights_only=True)
 # model_He.load_state_dict(checkpoint["model_state_dict"])
 
-output_data=training_NN_VMC(model_He, sampler, epochs, 
+output_values=training_NN_VMC(model_He, sampler, epochs, 
                     starting_config, delta, energy_info,
                     MC_samples, batch, sweep_per_save,
                     start_delta_finder, time_control, 
@@ -172,6 +186,26 @@ if file is not None:
     file.write(f"Run finished at: {end_datetime.strftime('%d/%m/%Y %H:%M:%S')}\n")
     file.write(f"\nElapsed time: {hours:.0f} hh {minutes:.0f} mm {seconds:.2f} ss\n")
     file.close()
+
+#%%  
+input_keys=["problem_under_study", "n_particles", "dimension", "starting_config", "energy_info",
+            "layers", "activations", "epochs", "MC_samples", "batch", "sweep_per_save",
+            "diag_shift", "reg_param", "exp_function", "time_control", "pbc_cond",
+            "density", "Length_box", "switch_power"]
+
+                                   
+input_values=(problem_under_study, n_particles, dimension, conf_part, energy_info,
+              layers, activations, epochs, MC_samples, batch, sweep_per_save,
+              diag_shift, reg_param, exp_function, time_control, pbc_cond, density, Length_box, switch_power)
+input_data=dict(zip(input_keys, input_values))
+
+output_keys=["local_energies", "energy_mean_list", "energy_std_dev_list", "energy_stoch_err_list",
+             "T_mean_list", "V_mean_list", "delta_list", "acceptance_ratio_list",
+             "current_config", "grad_list", "lr_list", "fraction_nonfinite_values_list",
+             "fraction_clipped_values_list", "control_list",
+             "T_mean_grad_list", "energy_mean_grad_list",
+             "T_mean_JF_list", "energy_mean_JF_list"]
+output_data=dict(zip(output_keys, output_values))
 
 
 torch.save({

@@ -1,0 +1,5 @@
+rs: 0.1
+Length box: 0.20309825951265187
+A parameter: 0.0018257418583505541
+
+Finding new best delta parameter...

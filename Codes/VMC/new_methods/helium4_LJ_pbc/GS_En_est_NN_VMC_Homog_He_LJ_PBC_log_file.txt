@@ -1,0 +1,93 @@
+Problem under study:
+VMC Neural Network Estimation of the Ground State Energy of Liquid Helium-4
+
+System studied under periodic boundary conditions
+Exponential function learning: f_NN=log(Psi)
+Energy clipping controlled by epoch
+
+Density of system: 0.02 A^-3
+Number of particles: 32
+Number of dimensions: 3
+Length of periodic virtual box: 11.7 A
+Total epochs of training: 1
+Monte Carlo samples: 600
+Batch used: 200
+Configurations swept per save: 4
+MinSR diagonalization parameter: 0.01
+Regularization parameter SGD: 0
+Power of switch function: 1
+
+Start Training:
+
+Epoch: 1
+Learning rate: 2.0000e-03
+
+Sampling:
+burned sweep: 100
+delta: 1.0000
+Acceptance ratio: 0.9997
+
+Computing Energy:
+System of  32 particles
+
+Total Energy of system:
+T_mean: -0.0066
+V_mean:  2816521613354018.5000
+E mean:  2816521613354018.5000
+E std_dev:  63551515702048304.0000
+E stoch_err:  2594479764174856.5000
+T_mean_grad:  0.0004
+E mean grad:  2816521613354018.5000
+E std_dev grad:  63551515702048304.0000
+E stoch_err grad:  2594479764174856.5000
+T_mean_JF: -0.0031
+E mean JF:  2816521613354018.5000
+E std_dev JF:  63551515702048304.0000
+E stoch_err JF:  2594479764174856.5000
+
+Energy per particle:
+T_mean: -0.0002
+V_mean:  88016300417313.0781
+E mean:  88016300417313.0781
+E std_dev:  1985984865689009.5000
+E stoch_err:  81077492630464.2656
+T_mean_grad:  0.0000
+E mean grad:  88016300417313.0781
+E std_dev grad:  1985984865689009.5000
+E stoch_err grad:  81077492630464.2656
+T_mean_JF: -0.0001
+E mean JF:  88016300417313.0781
+E std_dev JF:  1985984865689009.5000
+E stoch_err JF:  81077492630464.2656
+
+
+Applying minSR::
+Fraction non-finite values:  0/600=0.00%
+Fraction clipped values:  210/600=35.00%
+
+Median of finite values: 4.1583e+07
+Median on "cleaned" values: 4.1583e+07
+MAD Dispersion on "cleaned" values: 4.1459e+07
+Std dev on "cleaned" values: 6.3552e+16
+
+Std to MAD ratio:  1033912524.7769
+control function:  0.0000
+
+upper energy clipping interval:  2.4888e+08
+max energy:  1.5534e+18
+upper energy choosen:  2.4888e+08
+lower energy clipping interval: -1.6571e+08
+min energy:  8.8396e+03
+lower energy choosen:  8.8396e+03
+
+Energy mean clipped: 1.0989e+08
+Energy mean non-clipped: 2.8165e+15
+
+Gradient norm before clip: 1652723584.012401
+Gradient norm after: 300.000000
+
+
+Run started at: 01/12/2026 21:27:34
+Run finished at: 01/12/2026 21:29:35
+
+Elapsed time: 0 hh 2 mm 1.38 ss
